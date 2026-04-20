@@ -1,0 +1,32 @@
+{%extends 'base.html'%}
+{%block title%}ADD student{%endblock%}
+{%block content%}
+
+<div class="container">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm p-4 m-3">
+                <h2 class="text-success text-center">
+                    {%if form.instance.id%}
+                    UPDATE STUDENT
+                    {%else%}
+                    ADD STUDENT
+                    {%endif%}
+                </h2>
+                <form method="POST">
+                    {%csrf_token%}
+                    {{form.as_p}}
+                    <button class="btn btn-primary" type="submit">
+                        {%if form.instance.id%}
+                        UPDATE STUDENT
+                        {%else%}
+                        ADD STUDENT
+                        {%endif%}
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{%endblock%}
